@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "chipcloud-http": {
+      "type": "http",
+      "url": "http://10.0.66.90:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CHIPCLOUD_MCP_TOKEN}"
+      }
+    },
+    "chipcloud-stdio": {
+      "type": "stdio",
+      "command": "/opt/chipcloud-mcp/.venv/bin/chipcloud-mcp",
+      "args": [
+        "--transport",
+        "stdio",
+        "--env-file",
+        "/home/your_user/.config/chipcloud-mcp/chipcloud.env"
+      ]
+    }
+  }
+}

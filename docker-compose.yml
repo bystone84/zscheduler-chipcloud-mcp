@@ -1,0 +1,31 @@
+services:
+  chipcloud-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: chipcloud-mcp:1.0.0
+    container_name: chipcloud-mcp
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      MCP_STATELESS_HTTP: "true"
+      CHIPCLOUD_LOG_FORMAT: json
+    ports:
+      - "${MCP_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

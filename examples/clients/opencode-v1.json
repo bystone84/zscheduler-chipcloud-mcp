@@ -1,0 +1,23 @@
+{
+  "mcp": {
+    "chipcloud-http": {
+      "type": "remote",
+      "url": "http://10.0.66.90:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCP_SERVER_AUTH_TOKEN"
+      },
+      "enabled": true
+    },
+    "chipcloud-stdio": {
+      "type": "local",
+      "command": [
+        "/opt/chipcloud-mcp/.venv/bin/chipcloud-mcp",
+        "--transport",
+        "stdio",
+        "--env-file",
+        "/home/your_user/.config/chipcloud-mcp/chipcloud.env"
+      ],
+      "enabled": false
+    }
+  }
+}

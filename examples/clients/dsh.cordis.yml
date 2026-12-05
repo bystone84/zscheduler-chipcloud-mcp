@@ -1,0 +1,31 @@
+# DeepSeek Harness (dsh) MCP plugin configuration for cordis.yml / patch file
+# Choose EITHER Option A (intranet Streamable HTTP — recommended) OR Option B (local stdio).
+# Tools are exposed to the model as: mcp__chipcloud__<tool_name>
+
+# Option A (Recommended for teams): Centralized intranet Streamable HTTP service
+- id: mcp-chipcloud
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: chipcloud
+    transport: streamable-http
+    url: http://10.0.66.90:8000/mcp
+    headers:
+      Authorization: 'Bearer YOUR_MCP_SERVER_AUTH_TOKEN'
+    # Optional: save context tokens on internal LLMs by loading tool schemas on demand
+    toolLoading: on-demand
+
+# Option B (Single workstation offline stdio): Direct venv binary + --env-file
+# Note: dsh-mcp-client scrubs parent env vars matching KEY/PASSWORD/SECRET/TOKEN,
+# so passing --env-file avoids credential scrubbing and keeps secrets out of YAML.
+# - id: mcp-chipcloud
+#   name: '@deepseek-ai/dsh-mcp-client'
+#   config:
+#     serverName: chipcloud
+#     transport: stdio
+#     command: /opt/chipcloud-mcp/.venv/bin/chipcloud-mcp
+#     args:
+#       - '--transport'
+#       - 'stdio'
+#       - '--env-file'
+#       - '/home/your_user/.config/chipcloud-mcp/chipcloud.env'
+#     toolLoading: on-demand

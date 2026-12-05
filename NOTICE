@@ -1,0 +1,19 @@
+ChipCloud MCP Server (chipcloud-mcp)
+Copyright 2026 ChipCloud MCP Contributors
+
+This product is licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at:
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Scope & Trademark Notice:
+1. This Apache-2.0 license applies solely to the `chipcloud-mcp` MCP server
+   integration software contained in this repository. It does NOT include or
+   grant any license to Zixin Scheduler (紫芯调度器 / ZScheduler), ChipCloud
+   (芯片云), or any other commercial platform software, which remain governed
+   by their respective commercial license agreements.
+2. All third-party product names, trade names, and trademarks (including
+   UniCloud / 紫光云, ChipCloud / 芯片云, and Zixin Scheduler / 紫芯调度器)
+   belong to their respective owners. In accordance with Section 6 of the
+   Apache License 2.0, this license does not grant permission to use any
+   trademarks or product names except as required for reasonable and customary
+   use in describing the origin of the Work.
